@@ -1304,7 +1304,8 @@ ul {
           </div>
         </div>
 
-        <form class="contact-form" id="contactForm" novalidate>
+        <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="b249b4cc-bfca-4e80-8188-d1430401e323" />
           <div class="form-row">
             <div class="form-group">
               <label for="fullName">Full Name</label>
@@ -1424,34 +1425,6 @@ ul {
             }
           });
         });
-      });
-
-      // Contact form confirmation feedback
-      const contactForm = document.getElementById('contactForm');
-      const formStatus = document.getElementById('formStatus');
-
-      contactForm.addEventListener('submit', function (event) {
-        event.preventDefault();
-        const nameInput = document.getElementById('fullName');
-        const emailInput = document.getElementById('email');
-        const messageInput = document.getElementById('message');
-
-        if (!nameInput.value.trim() || !emailInput.value.trim() || !messageInput.value.trim()) {
-          formStatus.textContent = 'Please fill in your name, email address, and message.';
-          formStatus.style.display = 'block';
-          formStatus.style.backgroundColor = '#fef2f2';
-          formStatus.style.color = '#991b1b';
-          formStatus.style.border = '1px solid #fecaca';
-          return;
-        }
-
-        formStatus.className = 'form-status success';
-        formStatus.removeAttribute('style');
-        formStatus.textContent =
-          'Kia ora ' +
-          nameInput.value.trim() +
-          '! Thanks for reaching out to New Zealand Aotearoa’s Identity. Together we will Make Aotearoa Great Again.';
-        contactForm.reset();
       });
     })();
   </script>
